@@ -19,4 +19,4 @@ android.archs = arm64-v8a,armeabi-v7a
 
 [buildozer]
 log_level = 2
-p4a,branch = master
+p4a.branch = master
