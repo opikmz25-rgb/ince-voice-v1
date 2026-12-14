@@ -10,7 +10,6 @@ p4a.branch = develop
 android.api = 33
 android.ndk = 25b
 android.sdk = 33
-android.build_tools_version = 33.0.0
 orientation = portrait
 icon.filename = logo-ince.png
 
