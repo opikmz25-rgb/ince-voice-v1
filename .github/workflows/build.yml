@@ -29,10 +29,14 @@ jobs:
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/25.1.8937393" >> $GITHUB_ENV
       - name: Pre-install Build-Tools 38
         run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
           mkdir -p ~/.buildozer/android/platform/android-sdk/build-tools
+          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          cp -r $ANDROID_HOME/cmdline-tools/latest ~/.buildozer/android/platform/android-sdk/cmdline-tools/ || true
+          cp $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager || true
+          chmod +x ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager || true
           echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;38.0.0rc1" --sdk_root=$ANDROID_HOME || true
           cp -r $ANDROID_HOME/build-tools/38.0.0rc1 ~/.buildozer/android/platform/android-sdk/build-tools/ || true
-          ls ~/.buildozer/android/platform/android-sdk/build-tools/
       - name: Build APK
         run: |
           buildozer -v android debug
