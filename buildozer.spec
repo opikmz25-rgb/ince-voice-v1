@@ -6,6 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg
 version = 1.0
 requirements = python3,kivy
+p4a.branch = develop
 orientation = portrait
 icon.filename = logo-ince.png
 
@@ -19,4 +20,4 @@ android.archs = arm64-v8a,armeabi-v7a
 
 [buildozer]
 log_level = 2
-p4a.branch = develop
+
