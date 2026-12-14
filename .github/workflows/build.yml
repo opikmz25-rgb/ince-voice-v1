@@ -29,17 +29,15 @@ jobs:
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/25.1.8937393" >> $GITHUB_ENV
       - name: Pre-install Build-Tools 38
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls $ANDROID_HOME/cmdline-tools/
+          ls $ANDROID_HOME/build-tools/
           mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
           mkdir -p ~/.buildozer/android/platform/android-sdk/build-tools
           mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
           cp -r $ANDROID_HOME/cmdline-tools/latest ~/.buildozer/android/platform/android-sdk/cmdline-tools/
           ln -sf ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
-          echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;38.0.0rc1" --sdk_root=$ANDROID_HOME
-          cp -r $ANDROID_HOME/build-tools/38.0.0rc1 ~/.buildozer/android/platform/android-sdk/build-tools/
+          for d in $ANDROID_HOME/build-tools/*; do cp -r "$d" ~/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1; break; done
+          ls ~/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/
           ls ~/.buildozer/android/platform/android-sdk/tools/bin/
-          ls ~/.buildozer/android/platform/android-sdk/build-tools/
       - name: Build APK
         run: |
           buildozer -v android debug
