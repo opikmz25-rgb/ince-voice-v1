@@ -8,7 +8,6 @@ version = 1.0
 requirements = python3,kivy
 p4a.branch = develop
 android.api = 31
-android.minapi = 21
 android.ndk = 25b
 android.sdk = 33
 orientation = portrait
