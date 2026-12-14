@@ -15,7 +15,7 @@ icon.filename = logo-ince.png
 
 
 android.minapi = 21
-android.build_tools_version = 33.0.2
+android.build_tools_version = 33.0.0
 android.accept_sdk_license = True
 android.archs = arm64-v8a,armeabi-v7a
 
