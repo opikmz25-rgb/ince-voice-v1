@@ -5,7 +5,7 @@ package.domain = org.opik.incevoice
 source.dir = .
 source.include_exts = py,png,jpg
 version = 1.0
-requirements = python3==3.12.7,kivy
+requirements = python3==3.11.9,kivy
 orientation = portrait
 fullscreen = 0
 android.api = 33
