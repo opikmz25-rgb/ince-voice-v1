@@ -12,24 +12,15 @@ android.api = 33
 android.minapi = 21
 android.ndk = 25b
 android.archs = arm64-v8a,armeabi-v7a
+android.sdk = 33
+android.build_tools_version = 33.0.0
+android.accept_sdk_license = True
+icon.filename = logo-ince.png
 
 # INI PENTING: kunci p4a ke versi stabil
 p4a.fork = kivy
 p4a.branch = v2024.01.21
 p4a.bootstrap = sdl2
-p4a.branch = master
-android.api = 33
-android.ndk = 25b
-android.sdk = 33
-orientation = portrait
-icon.filename = logo-ince.png
-
-
-android.minapi = 21
-android.build_tools_version = 33.0.0
-android.accept_sdk_license = True
-android.archs = arm64-v8a,armeabi-v7a
 
 [buildozer]
 log_level = 2
-
